@@ -288,7 +288,7 @@ export const DashboardPage = () => {
           </h3>
           <div className="space-y-3 max-h-[340px] overflow-y-auto pr-1">
             {recentIncidents.length > 0 ? recentIncidents.map((incident: any) => (
-              <div key={incident.id} className="bg-gray-800/60 rounded-xl p-3 flex items-start gap-3 hover:bg-gray-800 transition-colors cursor-pointer group">
+              <div key={incident.id} onClick={() => navigate(`/incidents/${incident.id}`)} className="bg-gray-800/60 rounded-xl p-3 flex items-start gap-3 hover:bg-gray-800 transition-colors cursor-pointer group">
                 <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase shrink-0 mt-0.5 ${
                   incident.severity === 'CRITICAL' ? 'bg-red-500/20 text-red-400 border border-red-500/30' :
                   incident.severity === 'HIGH' ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30' :
@@ -298,9 +298,9 @@ export const DashboardPage = () => {
                   {incident.severity}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-white truncate">{incident.summary || `${PILLAR_INFO[incident.pillar]?.label || incident.pillar} Violation`}</p>
+                  <p className="text-sm text-white truncate">{incident.violation_summary || `${PILLAR_INFO[incident.pillar]?.label || incident.pillar} Violation`}</p>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    {incident.source_id || incident.source_service} • {new Date(incident.created_at).toLocaleTimeString()}
+                    {incident.source_id} • {new Date(incident.created_at).toLocaleTimeString()}
                   </p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-gray-400 shrink-0 mt-1" />

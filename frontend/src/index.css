@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Basic Tailwind reset/base styles */
+@layer base {
+  body {
+    @apply bg-gray-950 text-gray-100;
+  }
+}

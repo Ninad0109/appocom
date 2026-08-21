@@ -80,11 +80,14 @@ app.add_middleware(
 )
 
 # Register API routes
+from app.api.routes import gateway as gateway_routes
+
 app.include_router(events.router, prefix=settings.API_PREFIX, tags=["Events"])
 app.include_router(incidents.router, prefix=settings.API_PREFIX, tags=["Incidents"])
 app.include_router(rules.router, prefix=settings.API_PREFIX, tags=["Rules"])
 app.include_router(dashboard.router, prefix=settings.API_PREFIX, tags=["Dashboard"])
 app.include_router(remediation.router, prefix=settings.API_PREFIX, tags=["Remediation"])
+app.include_router(gateway_routes.router, prefix=settings.API_PREFIX, tags=["Gateway"])
 if _AI_AVAILABLE:
     app.include_router(ai_routes.router, prefix=settings.API_PREFIX, tags=["AI"])
 if _SECURITY_AVAILABLE:

@@ -42,26 +42,6 @@ const PII_LABELS: Record<string, string> = {
 
 export const DashboardPage = () => {
   const { stats, incidents, isConnected, isLoading } = useRealtimeCompliance();
-  const [aiQuery, setAiQuery] = useState('');
-  const [aiResponse, setAiResponse] = useState<any>(null);
-  const [aiLoading, setAiLoading] = useState(false);
-
-  const handleAiChat = async () => {
-    if (!aiQuery.trim()) return;
-    setAiLoading(true);
-    try {
-      const res = await fetch('/api/v1/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: aiQuery }),
-      });
-      const data = await res.json();
-      setAiResponse(data);
-    } catch {
-      setAiResponse({ answer: 'Error connecting to AI agent.', is_ai_generated: false });
-    }
-    setAiLoading(false);
-  };
 
   if (isLoading) {
     return (
@@ -330,50 +310,6 @@ export const DashboardPage = () => {
         </div>
       </div>
 
-      {/* AI Compliance Agent */}
-      <div className="bg-gradient-to-r from-purple-900/20 via-gray-900 to-gray-900 border border-purple-800/30 rounded-2xl p-6">
-        <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
-          <Brain className="w-5 h-5 text-purple-400" />
-          AI Compliance Agent
-          <span className="text-xs bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full border border-purple-500/30">RAG-Powered</span>
-        </h3>
-        <div className="flex gap-3">
-          <input
-            type="text"
-            value={aiQuery}
-            onChange={(e) => setAiQuery(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleAiChat()}
-            placeholder="Ask about DPDP compliance... e.g. 'What are the penalties for Aadhaar leakage?'"
-            className="flex-1 bg-gray-800 border border-gray-700 text-white rounded-xl px-4 py-3 text-sm placeholder-gray-500 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/20"
-          />
-          <button
-            onClick={handleAiChat}
-            disabled={aiLoading || !aiQuery.trim()}
-            className="bg-purple-600 hover:bg-purple-500 disabled:bg-gray-700 disabled:text-gray-500 text-white px-6 py-3 rounded-xl text-sm font-medium transition-colors"
-          >
-            {aiLoading ? 'Thinking...' : 'Ask AI'}
-          </button>
-        </div>
-        {aiResponse && (
-          <div className="mt-4 bg-gray-800/60 rounded-xl p-4 border border-gray-700">
-            <div className="flex items-center gap-2 mb-2">
-              {aiResponse.is_ai_generated ? (
-                <span className="text-xs bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full">AI Generated</span>
-              ) : (
-                <span className="text-xs bg-gray-700 text-gray-400 px-2 py-0.5 rounded-full">Deterministic</span>
-              )}
-            </div>
-            <p className="text-gray-300 text-sm whitespace-pre-wrap">{aiResponse.answer || aiResponse.explanation}</p>
-            {aiResponse.references && aiResponse.references.length > 0 && (
-              <div className="mt-3 border-t border-gray-700 pt-3">
-                <p className="text-xs text-gray-500 mb-1">References:</p>
-                {aiResponse.references.map((ref: any, i: number) => (
-                  <p key={i} className="text-xs text-gray-400 font-mono">{ref.section} — {ref.title}</p>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ from typing import Any
 from .purpose_engine import PurposeEngine, PurposeViolation
 from .retention_auditor import RetentionAuditor, RetentionViolation, ErasureViolation
 from .remediation_advisor import get_remediation
+from .pii_detector import detect_pii, SUPPORTED_ENTITIES
 
 class ComplianceEngine:
     """
@@ -41,17 +42,11 @@ class ComplianceEngine:
         # 1. Extract payload text
         text_payload = self._extract_text(payload)
         
-        # 2. Run PII detection
+        # 2. Run PII detection using the structured helper
         detected_entities = []
-        if hasattr(self.pii_detector, 'analyze'):
-            import asyncio
-            if asyncio.iscoroutinefunction(self.pii_detector.analyze):
-                analyzer_results = await self.pii_detector.analyze(text=text_payload, language="en")
-            else:
-                analyzer_results = self.pii_detector.analyze(text=text_payload, language="en")
-            
-            for result in analyzer_results:
-                detected_entities.append(getattr(result, 'entity_type', getattr(result, 'type', str(result))))
+        pii_results = detect_pii(self.pii_detector, text_payload)
+        for result in pii_results:
+            detected_entities.append(result["entity_type"])
         
         detected_pii_types = list(set(detected_entities))
         

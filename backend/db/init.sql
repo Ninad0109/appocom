@@ -50,13 +50,20 @@ CREATE INDEX idx_events_timestamp_brin ON privacy_events USING BRIN (created_at)
 CREATE INDEX idx_events_source ON privacy_events (source_id, created_at);
 CREATE INDEX idx_events_pii_detected ON privacy_events (pii_detected) WHERE pii_detected = TRUE;
 
--- Create partitions for current and next month
+-- Create partitions for current and next months
 CREATE TABLE privacy_events_y2026m08 PARTITION OF privacy_events
     FOR VALUES FROM ('2026-08-01 00:00:00+00') TO ('2026-09-01 00:00:00+00');
 CREATE TABLE privacy_events_y2026m09 PARTITION OF privacy_events
     FOR VALUES FROM ('2026-09-01 00:00:00+00') TO ('2026-10-01 00:00:00+00');
 CREATE TABLE privacy_events_y2026m10 PARTITION OF privacy_events
     FOR VALUES FROM ('2026-10-01 00:00:00+00') TO ('2026-11-01 00:00:00+00');
+CREATE TABLE privacy_events_y2026m11 PARTITION OF privacy_events
+    FOR VALUES FROM ('2026-11-01 00:00:00+00') TO ('2026-12-01 00:00:00+00');
+CREATE TABLE privacy_events_y2026m12 PARTITION OF privacy_events
+    FOR VALUES FROM ('2026-12-01 00:00:00+00') TO ('2027-01-01 00:00:00+00');
+
+-- Default partition catches any events outside defined ranges
+CREATE TABLE privacy_events_default PARTITION OF privacy_events DEFAULT;
 
 -- ============================================================
 -- COMPLIANCE RULES

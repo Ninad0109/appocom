@@ -143,7 +143,7 @@ async def start_consumer(redis: aioredis.Redis):
     purpose_engine = PurposeEngine()
     retention_auditor = RetentionAuditor()
     compliance_engine = ComplianceEngine(
-        pii_analyzer=pii_analyzer,
+        pii_detector_analyzer=pii_analyzer,
         purpose_engine=purpose_engine,
         retention_auditor=retention_auditor,
     )

@@ -13,6 +13,7 @@ from presidio_analyzer import (
     Pattern,
     LocalRecognizer,
 )
+from presidio_analyzer.nlp_engine import NlpEngineProvider
 
 SUPPORTED_ENTITIES = [
     "IN_AADHAAR",
@@ -106,7 +107,13 @@ def create_pii_analyzer() -> AnalyzerEngine:
     Creates and returns a Presidio AnalyzerEngine configured with 
     Indian PII custom recognizers.
     """
-    analyzer = AnalyzerEngine()
+    # Configure spaCy to use the smaller model (en_core_web_sm)
+    # Our PII detection relies on custom pattern recognizers, not NER,
+    # so the smaller model is sufficient and avoids 560MB download.
+    nlp_config = {"nlp_engine_name": "spacy", "models": [{"lang_code": "en", "model_name": "en_core_web_sm"}]}
+    provider = NlpEngineProvider(nlp_configuration=nlp_config)
+    nlp_engine = provider.create_engine()
+    analyzer = AnalyzerEngine(nlp_engine=nlp_engine)
     
     # 1. Aadhaar Recognizer
     analyzer.registry.add_recognizer(AadhaarRecognizer())

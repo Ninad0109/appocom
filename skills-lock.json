@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "skills": {
+    "agent-security-audit": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/ai-security-skills/skills/agent-security-audit/SKILL.md",
+      "computedHash": "0dffb968e0c8ab1b6fe710762c93c5c72bbc9da0703dca5bdbd6e4c9710d3f79"
+    },
+    "agentic-ai-risk-assess": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/ai-security-skills/skills/agentic-ai-risk-assess/SKILL.md",
+      "computedHash": "f4fc604658a73a208374d12739ed9c6b1481cb2c5d208bfa898f79a97ef22818"
+    },
+    "ai-engineer": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ai-engineer/SKILL.md",
+      "computedHash": "08c681832aa139230bb1e59605a92aa0100fa29fa4dd617932442d5aa616b3aa"
+    },
+    "ai-security-verification": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ai-security-verification/SKILL.md",
+      "computedHash": "11bc125048e1591a6f45195e64733cac554e6646d0c2c22a4ac63cbca6fcc939"
+    },
+    "api-security-review": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/api-security-review/SKILL.md",
+      "computedHash": "d5010d2bd84c804111fe86b066507e742c1b4dd56eb350ad8b538226de9c9399"
+    },
+    "code-review-security": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/code-review-security/SKILL.md",
+      "computedHash": "1555150a3bd1526d26328e3314ef853f449e3076d85dcdfde79fe15ddf65cfa3"
+    },
+    "docker-development": {
+      "source": "netresearch/docker-development-skill",
+      "sourceType": "github",
+      "skillPath": "skills/docker-development/SKILL.md",
+      "computedHash": "8ff0bbdc670093395e0cde169d04df3a1c2e77503a46a06f6fd7a3fe676ca3e5"
+    },
+    "docker-via-wsl": {
+      "source": "netresearch/docker-development-skill",
+      "sourceType": "github",
+      "skillPath": "skills/docker-via-wsl/SKILL.md",
+      "computedHash": "1d2be0d93ac7a3fbfa89536f25c993d2a5f348088ee1f5df2bc501a52c546961"
+    },
+    "iac-security-review": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/iac-security-review/SKILL.md",
+      "computedHash": "a29cb0c7361fa335a3c41c5160b229b33bd9a41757becd3ed10a0856e0ea9b33"
+    },
+    "llm-risk-assess": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/ai-security-skills/skills/llm-risk-assess/SKILL.md",
+      "computedHash": "f41ebd06071715628b5cc0a4aef8d8ea39962655e4b0b49c89a3b4883437a15a"
+    },
+    "mcp-server-review": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/ai-security-skills/skills/mcp-server-review/SKILL.md",
+      "computedHash": "0185295d4a45244c6b837c2ff5df59c6b691a213812378c7fb45168553a272c6"
+    },
+    "mobile-code-review": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/mobile-code-review/SKILL.md",
+      "computedHash": "fd772d1b4886a99bec2dc77712f03985794f71625da109039dad53395eaffbcc"
+    },
+    "multi-agentic-threat-model": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/multi-agentic-threat-model/SKILL.md",
+      "computedHash": "dfa03edddbdc3f1b0c9c145aabea53bf4360f3f37c46d08506412298db3d9b5b"
+    },
+    "prd-securability-enhancement": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/prd-securability-enhancement/SKILL.md",
+      "computedHash": "5a89a6b92b60d4ab4f4c5b063d8ec7a02a8fff0fd2872035ee6ff05f5c3d553b"
+    },
+    "prompt-injection-test": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/ai-security-skills/skills/prompt-injection-test/SKILL.md",
+      "computedHash": "9912b1bd0724159463db46c13e08d6b87bd64ab8aa3b9b29fd761d3008c46ba0"
+    },
+    "sca-audit": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/sca-audit/SKILL.md",
+      "computedHash": "bd125716d389d6d7f5ea41cef60e0c11089e7ffaf05631b10d4a9a7dcc055331"
+    },
+    "secrets-scan": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/secrets-scan/SKILL.md",
+      "computedHash": "21facc3ba1ce9fe0b541178e039caf4870a6fc3908c3a12d1707fe4da652f725"
+    },
+    "securability-engineering": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/securability-engineering/SKILL.md",
+      "computedHash": "ba7cec4295387f331b6488af526b4454f6202d8ee543b64276a2f85db6e6dac1"
+    },
+    "securability-engineering-review": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/securability-engineering-review/SKILL.md",
+      "computedHash": "87506e106f962172e16df912320307737dd612b40bffddf2b8e7891f79f07277"
+    },
+    "security-guidance": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/security-guidance/SKILL.md",
+      "computedHash": "83728aa609eb111058cb2cfc166f6e0884019dfaf1ba2e775d2391980aad0132"
+    },
+    "web-security-review": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "plugins/code-security-skills/skills/web-security-review/SKILL.md",
+      "computedHash": "95f1ab16aef9b038e3fca40076a2d4d2e8da9541dae661973d5b9204a2ff4f32"
+    },
+    "your-skill-name": {
+      "source": "owasp/secure-agent-playbook",
+      "sourceType": "github",
+      "skillPath": "template/SKILL.md",
+      "computedHash": "44d6378bbd4272a9d44941da285e8759b401453bce60f1e6491951c2c067d658"
+    }
+  }
+}

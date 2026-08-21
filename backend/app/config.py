@@ -27,6 +27,19 @@ class Settings(BaseSettings):
     WS_BROADCAST_CHANNEL: str = "violations"
     WS_THROTTLE_MS: int = 200
 
+    # AI Agent
+    OPENAI_API_KEY: str = ""
+    OPENAI_BASE_URL: str = "https://api.openai.com/v1"
+    OPENAI_MODEL: str = "gpt-4o-mini"
+    AI_AGENT_ENABLED: bool = True
+
+    # Security
+    ENCRYPTION_KEY: str = "dpdp-sentinel-demo-key-32bytes!!"
+    HMAC_SECRET: str = "dpdp-hmac-secret-key-2026"
+
+    # Edge Gateway
+    EDGE_GATEWAY_URL: str = "http://localhost:8080"
+
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
 

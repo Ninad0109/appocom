@@ -11,6 +11,16 @@ from fastapi.responses import ORJSONResponse
 
 from app.config import settings
 from app.api.routes import events, incidents, rules, dashboard, remediation
+try:
+    from app.api.routes import ai as ai_routes
+    _AI_AVAILABLE = True
+except ImportError:
+    _AI_AVAILABLE = False
+try:
+    from app.api.routes import security as security_routes
+    _SECURITY_AVAILABLE = True
+except ImportError:
+    _SECURITY_AVAILABLE = False
 from app.api.websocket import router as ws_router
 
 
@@ -75,6 +85,10 @@ app.include_router(incidents.router, prefix=settings.API_PREFIX, tags=["Incident
 app.include_router(rules.router, prefix=settings.API_PREFIX, tags=["Rules"])
 app.include_router(dashboard.router, prefix=settings.API_PREFIX, tags=["Dashboard"])
 app.include_router(remediation.router, prefix=settings.API_PREFIX, tags=["Remediation"])
+if _AI_AVAILABLE:
+    app.include_router(ai_routes.router, prefix=settings.API_PREFIX, tags=["AI"])
+if _SECURITY_AVAILABLE:
+    app.include_router(security_routes.router, prefix=settings.API_PREFIX, tags=["Security"])
 app.include_router(ws_router, tags=["WebSocket"])
 
 

@@ -1,7 +1,8 @@
-import { useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip } from 'recharts';
-import { Shield, ShieldAlert, ShieldCheck, Eye, FileWarning, Clock, Activity, Zap, Lock, Brain, ChevronRight, AlertTriangle, CheckCircle } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, Eye, FileWarning, Clock, Activity, Zap, Lock, ChevronRight, AlertTriangle, CheckCircle } from 'lucide-react';
 import { useRealtimeCompliance } from '../hooks/useRealtimeCompliance';
+import { LiveIngestPanel } from '../components/LiveIngestPanel';
+import { useNavigate } from 'react-router-dom';
 
 const COLORS = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899'];
 
@@ -10,21 +11,21 @@ const PILLAR_INFO: Record<string, { label: string; icon: any; color: string; des
     label: 'PII Leakage Detection',
     icon: Eye,
     color: 'text-red-400',
-    description: 'Unmasked sensitive data in logs/API responses',
+    description: 'Expected: masked/absent • Actual: raw PII in logs',
     section: 'DPDP Sec 8(5) — Security Safeguards',
   },
   PURPOSE_VIOLATION: {
     label: 'Purpose Limitation',
     icon: FileWarning,
     color: 'text-amber-400',
-    description: 'Data collected beyond declared consent scope',
+    description: 'Declared purpose vs actual PII collected',
     section: 'DPDP Sec 6(1) — Purpose Limitation',
   },
   RETENTION_VIOLATION: {
     label: 'Retention & Erasure',
     icon: Clock,
     color: 'text-blue-400',
-    description: 'Data retained beyond permitted duration',
+    description: 'Declared retention policy vs actual data age',
     section: 'DPDP Sec 8(7) — Retention Limits',
   },
 };
@@ -42,6 +43,7 @@ const PII_LABELS: Record<string, string> = {
 
 export const DashboardPage = () => {
   const { stats, incidents, isConnected, isLoading } = useRealtimeCompliance();
+  const navigate = useNavigate();
 
   if (isLoading) {
     return (
@@ -176,7 +178,7 @@ export const DashboardPage = () => {
             const count = (stats?.pillar_breakdown as any)?.[key] ?? 0;
             const isClean = count === 0;
             return (
-              <div key={key} className={`rounded-2xl p-5 border ${isClean ? 'bg-gray-900 border-gray-800' : 'bg-gray-900 border-red-900/40'}`}>
+              <div key={key} onClick={() => navigate(`/incidents?pillar=${key}`)} className={`rounded-2xl p-5 border cursor-pointer transition-all hover:scale-[1.02] hover:shadow-lg ${isClean ? 'bg-gray-900 border-gray-800 hover:border-emerald-800/40' : 'bg-gray-900 border-red-900/40 hover:border-red-700/60'}`}>
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <div className={`p-2 rounded-lg ${isClean ? 'bg-emerald-500/10' : 'bg-red-500/10'}`}>
@@ -199,7 +201,10 @@ export const DashboardPage = () => {
                     )}
                   </div>
                 </div>
-                <p className="text-gray-600 text-xs mt-3 font-mono">{info.section}</p>
+                <div className="flex items-center justify-between mt-3">
+                  <p className="text-gray-600 text-xs font-mono">{info.section}</p>
+                  <span className="text-gray-600 text-xs flex items-center gap-1">View details <ChevronRight className="w-3 h-3" /></span>
+                </div>
               </div>
             );
           })}
@@ -309,6 +314,9 @@ export const DashboardPage = () => {
           </div>
         </div>
       </div>
+
+      {/* Live Interactive Ingestion */}
+      <LiveIngestPanel />
     </div>
   );
 };

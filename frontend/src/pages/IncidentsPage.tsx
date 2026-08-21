@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchIncidents } from '../lib/api';
 
 export const IncidentsPage = () => {
+  const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<string>('');
   const [severity, setSeverity] = useState<string>('');
-  const [pillar, setPillar] = useState<string>('');
+  const [pillar, setPillar] = useState<string>(searchParams.get('pillar') || '');
   const [page, setPage] = useState(1);
   const navigate = useNavigate();
 
@@ -63,13 +64,15 @@ export const IncidentsPage = () => {
                 <th className="px-6 py-4 font-medium">Source</th>
                 <th className="px-6 py-4 font-medium">Pillar</th>
                 <th className="px-6 py-4 font-medium">Summary</th>
+                <th className="px-6 py-4 font-medium">PII Types</th>
+                <th className="px-6 py-4 font-medium">DPDP Section</th>
                 <th className="px-6 py-4 font-medium">Status</th>
                 <th className="px-6 py-4 font-medium">Time</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-800">
               {isLoading ? (
-                <tr><td colSpan={6} className="px-6 py-4 text-center">Loading...</td></tr>
+                <tr><td colSpan={8} className="px-6 py-4 text-center">Loading...</td></tr>
               ) : (
                 data?.items?.map((incident: any) => (
                   <tr 
@@ -87,9 +90,17 @@ export const IncidentsPage = () => {
                         {incident.severity}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-white">{incident.source_service}</td>
+                    <td className="px-6 py-4 text-white">{incident.source_id}</td>
                     <td className="px-6 py-4">{incident.pillar}</td>
-                    <td className="px-6 py-4 max-w-xs truncate text-white">{incident.summary || '-'}</td>
+                    <td className="px-6 py-4 max-w-xs truncate text-white">{incident.violation_summary || '-'}</td>
+                    <td className="px-6 py-4">
+                      <div className="flex flex-wrap gap-1">
+                        {(incident.pii_types_detected || []).map((t: string) => (
+                          <span key={t} className="px-1.5 py-0.5 bg-red-900/30 text-red-400 text-[10px] rounded font-mono">{t.replace('IN_', '')}</span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-xs font-mono text-gray-400">{incident.remediation_advice?.dpdp_section || '-'}</td>
                     <td className="px-6 py-4">
                       <span className={`px-2 py-1 rounded text-xs font-medium ${
                         incident.status === 'OPEN' ? 'bg-red-900 text-red-300' :

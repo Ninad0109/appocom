@@ -334,12 +334,13 @@ def main():
     print("  🛒 MERN-Ecommerce Log Simulator")
     print(f"  Target: {target}")
     print(f"  Interval: {args.interval}s | Burst: {args.burst} | Count: {'∞' if args.count == 0 else args.count}")
+    print("  Mode: PERSISTENT (auto-reconnects on failure)")
     print("=" * 70)
     print()
 
     sent = 0
     failures = 0
-    max_failures = 10  # stop after 10 consecutive failures
+    backoff = args.interval
 
     try:
         while args.count == 0 or sent < args.count:
@@ -349,17 +350,19 @@ def main():
                 if success:
                     sent += 1
                     failures = 0
+                    backoff = args.interval  # reset backoff on success
                 else:
                     failures += 1
-                    if failures >= max_failures:
-                        print(f"\n🛑 {max_failures} consecutive failures. Is the gateway/backend running?")
-                        print(f"   Total events sent: {sent}")
-                        return
+                    # Backoff: wait longer on repeated failures (max 30s)
+                    backoff = min(backoff * 1.5, 30.0)
+                    ts = time.strftime("%H:%M:%S")
+                    print(f"[{ts}] 🔄 Retrying in {backoff:.1f}s... (failures: {failures}, sent so far: {sent})")
             
-            time.sleep(args.interval)
+            time.sleep(backoff)
     except KeyboardInterrupt:
         print(f"\n\n🛑 Stopped. Total events sent: {sent}")
 
 
 if __name__ == "__main__":
     main()
+

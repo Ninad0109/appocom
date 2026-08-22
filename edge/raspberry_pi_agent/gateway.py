@@ -5,6 +5,8 @@ import hashlib
 import json
 import time
 import logging
+import asyncio
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 import httpx
@@ -21,7 +23,22 @@ logging.basicConfig(
 )
 logger = logging.getLogger("edge-gateway")
 
-app = FastAPI(title="Raspberry Pi Edge Gateway")
+# Persistent HTTP client — avoids connection leaks that caused gateway to stop
+_http_client: httpx.AsyncClient | None = None
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    global _http_client
+    _http_client = httpx.AsyncClient(
+        timeout=httpx.Timeout(10.0, connect=5.0),
+        limits=httpx.Limits(max_connections=20, max_keepalive_connections=5),
+    )
+    logger.info("🚀 Edge Gateway started — persistent HTTP client ready")
+    yield
+    await _http_client.aclose()
+    logger.info("🛑 Edge Gateway stopped")
+
+app = FastAPI(title="Raspberry Pi Edge Gateway", lifespan=lifespan)
 
 # Allow all CORS origins so browser dashboard can POST directly to Pi
 app.add_middleware(
@@ -38,6 +55,7 @@ metrics = {
     "events_collected": 0,
     "events_forwarded": 0,
     "events_filtered": 0,
+    "forward_errors": 0,
 }
 
 def redact_pii_detailed(text: str) -> tuple[str, list[dict]]:
@@ -111,16 +129,24 @@ def sign_event(event_data: dict) -> dict:
     return signed_data
 
 async def forward_to_backend(event_data: dict):
-    try:
-        async with httpx.AsyncClient() as client:
-            url = f"{settings.BACKEND_URL.rstrip('/')}/api/v1/events/ingest"
-            response = await client.post(url, json=event_data, timeout=10.0)
+    """Forward event using persistent HTTP client with retry."""
+    global _http_client
+    url = f"{settings.BACKEND_URL.rstrip('/')}/api/v1/events/ingest"
+    
+    for attempt in range(3):
+        try:
+            response = await _http_client.post(url, json=event_data)
             if response.status_code in (200, 201, 202):
                 metrics["events_forwarded"] += 1
+                return
             else:
-                logger.error(f"Failed to forward event, status {response.status_code}: {response.text}")
-    except Exception as e:
-        logger.error(f"Error forwarding event: {e}")
+                logger.error(f"Forward failed (attempt {attempt+1}): HTTP {response.status_code}")
+        except Exception as e:
+            logger.error(f"Forward error (attempt {attempt+1}): {e}")
+            if attempt < 2:
+                await asyncio.sleep(1)
+    
+    metrics["forward_errors"] += 1
 
 @app.post("/collect")
 async def collect_event(request: Request, background_tasks: BackgroundTasks):

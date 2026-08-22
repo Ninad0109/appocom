@@ -46,7 +46,7 @@ export const MaskingMonitorPage = () => {
   const [piStatus, setPiStatus] = useState<'checking' | 'online' | 'offline'>('checking');
   const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const idCounter = useRef(0);
-  const resultsEndRef = useRef<HTMLDivElement>(null);
+
 
   // Check Pi gateway status
   useEffect(() => {
@@ -63,8 +63,10 @@ export const MaskingMonitorPage = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const resultsContainerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    resultsEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    resultsContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, [results]);
 
   // Cleanup autoplay on unmount
@@ -251,7 +253,7 @@ export const MaskingMonitorPage = () => {
       </div>
 
       {/* Results */}
-      <div className="flex-1 overflow-y-auto px-8 py-4 space-y-4">
+      <div ref={resultsContainerRef} className="flex-1 overflow-y-auto px-8 py-4 space-y-4">
         {results.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center py-12 opacity-60">
             <div className="w-16 h-16 bg-gray-800 rounded-2xl flex items-center justify-center mb-4">
@@ -329,7 +331,7 @@ export const MaskingMonitorPage = () => {
             </div>
           ))
         )}
-        <div ref={resultsEndRef} />
+
       </div>
     </div>
   );

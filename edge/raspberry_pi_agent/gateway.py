@@ -164,7 +164,38 @@ async def collect_event(request: Request, background_tasks: BackgroundTasks):
     logger.info(f"🚀 FORWARDING:      {settings.BACKEND_URL}/api/v1/events/ingest (Status: Queued)")
     logger.info(f"{border}\n")
     
-    return {"status": "collected", "redactions": len(findings)}
+    return {
+        "status": "collected",
+        "redactions": len(findings),
+        "raw_payload": raw_payload,
+        "masked_payload": filtered_data.get("payload", {}),
+        "findings": findings,
+    }
+
+@app.post("/demo/redact")
+async def demo_redact(request: Request):
+    """Demo-only endpoint: shows before/after PII masking without forwarding to backend."""
+    try:
+        data = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid JSON")
+    
+    raw_text = data.get("text", "") or json.dumps(data.get("payload", data), default=str)
+    
+    findings: list[dict] = []
+    if isinstance(raw_text, str):
+        masked_text, findings = redact_pii_detailed(raw_text)
+    else:
+        masked_text = raw_text
+    
+    return {
+        "raw": raw_text,
+        "masked": masked_text,
+        "findings": findings,
+        "pii_detected": len(findings) > 0,
+        "entity_count": len(findings),
+        "timestamp": time.strftime("%H:%M:%S"),
+    }
 
 @app.get("/health")
 def health():

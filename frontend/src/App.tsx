@@ -8,6 +8,7 @@ import { IncidentsPage } from './pages/IncidentsPage';
 import { IncidentDetailPage } from './pages/IncidentDetailPage';
 import { RulesPage } from './pages/RulesPage';
 import { AIChatPage } from './pages/AIChatPage';
+import { MaskingMonitorPage } from './pages/MaskingMonitorPage';
 import { AIChatPanel } from './components/AIChatPanel';
 import { Brain } from 'lucide-react';
 
@@ -24,6 +25,8 @@ const PageLayout = ({ children }: { children: React.ReactNode }) => {
     title = 'Rules Config';
   } else if (location.pathname.startsWith('/ai-agent')) {
     title = 'AI Compliance Advisor';
+  } else if (location.pathname.startsWith('/masking')) {
+    title = 'Live Masking Monitor';
   }
 
   return (
@@ -64,6 +67,7 @@ function App() {
             <Route path="/incidents/:id" element={<IncidentDetailPage />} />
             <Route path="/rules" element={<RulesPage />} />
             <Route path="/ai-agent" element={<AIChatPage />} />
+            <Route path="/masking" element={<MaskingMonitorPage />} />
           </Routes>
         </PageLayout>
       </Router>

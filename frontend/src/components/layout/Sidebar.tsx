@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { BarChart3, AlertTriangle, Shield, Brain, Lock, Activity } from 'lucide-react';
+import { BarChart3, AlertTriangle, Shield, Brain, Lock, Activity, Eye } from 'lucide-react';
 import { useWebSocket } from '../../hooks/useWebSocket';
 
 export const Sidebar = () => {
@@ -11,6 +11,7 @@ export const Sidebar = () => {
     { name: 'Incidents', path: '/incidents', icon: AlertTriangle },
     { name: 'Rules', path: '/rules', icon: Shield },
     { name: 'AI Compliance', path: '/ai-agent', icon: Brain },
+    { name: 'Masking Monitor', path: '/masking', icon: Eye },
   ];
 
   return (

@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useState, useEffect } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchIncidents } from '../lib/api';
+import { useWebSocket } from '../hooks/useWebSocket';
 
 export const IncidentsPage = () => {
   const [searchParams] = useSearchParams();
@@ -10,11 +11,20 @@ export const IncidentsPage = () => {
   const [pillar, setPillar] = useState<string>(searchParams.get('pillar') || '');
   const [page, setPage] = useState(1);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { lastMessage, isConnected } = useWebSocket();
 
   const { data, isLoading } = useQuery({
     queryKey: ['incidents', status, severity, pillar, page],
     queryFn: () => fetchIncidents({ status, severity, pillar, page, per_page: 20 }),
   });
+
+  // Re-fetch incidents automatically whenever a live WebSocket violation arrives
+  useEffect(() => {
+    if (lastMessage && lastMessage.type === 'violation') {
+      queryClient.invalidateQueries({ queryKey: ['incidents'] });
+    }
+  }, [lastMessage, queryClient]);
 
   return (
     <div className="p-6 bg-gray-950 min-h-screen">

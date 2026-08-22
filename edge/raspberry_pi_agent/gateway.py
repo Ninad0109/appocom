@@ -6,6 +6,7 @@ import json
 import time
 import logging
 from fastapi import FastAPI, HTTPException, Request, BackgroundTasks
+from fastapi.middleware.cors import CORSMiddleware
 import httpx
 import uvicorn
 from typing import Any
@@ -21,6 +22,15 @@ logging.basicConfig(
 logger = logging.getLogger("edge-gateway")
 
 app = FastAPI(title="Raspberry Pi Edge Gateway")
+
+# Allow all CORS origins so browser dashboard can POST directly to Pi
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Metrics
 START_TIME = time.time()

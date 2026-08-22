@@ -4,12 +4,21 @@ import hmac
 import hashlib
 import json
 import time
+import logging
 from fastapi import FastAPI, HTTPException, Request, BackgroundTasks
 import httpx
 import uvicorn
 from typing import Any
 
 from config import settings
+
+# Configure logging with clear format for demo
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)s | %(message)s',
+    datefmt='%H:%M:%S'
+)
+logger = logging.getLogger("edge-gateway")
 
 app = FastAPI(title="Raspberry Pi Edge Gateway")
 
@@ -82,18 +91,35 @@ async def collect_event(request: Request, background_tasks: BackgroundTasks):
         raise HTTPException(status_code=400, detail="Invalid JSON")
     
     metrics["events_collected"] += 1
+    source = data.get("source_id", "unknown")
+    
+    # Log the RAW incoming payload
+    raw_payload = data.get("payload", {})
+    logger.info(f"{'='*60}")
+    logger.info(f"📥 INCOMING EVENT from [{source}]")
+    logger.info(f"   RAW payload: {json.dumps(raw_payload, default=str)[:300]}")
     
     # Filter PII
     filtered_flag = []
     filtered_data = filter_event_data(data, filtered_flag)
+    
     if filtered_flag:
         metrics["events_filtered"] += 1
-        
+        redacted_payload = filtered_data.get("payload", {})
+        logger.info(f"🔴 PII DETECTED & MASKED!")
+        logger.info(f"   REDACTED payload: {json.dumps(redacted_payload, default=str)[:300]}")
+        logger.info(f"   Redaction count: {len(filtered_flag)} field(s) modified")
+    else:
+        logger.info(f"🟢 No PII detected — payload is clean")
+    
     # Sign event
     signed_data = sign_event(filtered_data)
+    logger.info(f"🔐 HMAC-SHA256 signature: {signed_data.get('_signature', 'N/A')[:16]}...")
     
     # Forward to backend
     background_tasks.add_task(forward_to_backend, signed_data)
+    logger.info(f"📤 Forwarding to backend: {settings.BACKEND_URL}")
+    logger.info(f"{'='*60}")
     
     return {"status": "collected"}
 

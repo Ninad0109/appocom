@@ -23,9 +23,25 @@ export const useRealtimeCompliance = () => {
       
       queryClient.setQueryData(['incidents'], (oldData: any) => {
         if (!oldData || !oldData.items) return oldData;
+        const raw = lastMessage.payload || {};
+        const formattedIncident = {
+          id: raw.incident_id || raw.id || `inc-${Date.now()}`,
+          event_id: raw.event_id || null,
+          source_id: raw.source_id || 'unknown',
+          pillar: raw.pillar || 'PII_LEAKAGE',
+          severity: raw.severity || 'HIGH',
+          status: raw.status || 'OPEN',
+          violation_summary: raw.violation_summary || raw.summary || 'Violation detected',
+          pii_types_detected: raw.pii_types_detected || [],
+          redacted_snippet: raw.redacted_snippet || null,
+          remediation_advice: raw.remediation_advice || null,
+          created_at: raw.created_at || new Date().toISOString(),
+          updated_at: raw.updated_at || new Date().toISOString(),
+        };
         return {
           ...oldData,
-          items: [lastMessage.payload, ...oldData.items].slice(0, 20),
+          items: [formattedIncident, ...oldData.items.filter((i: any) => i.id !== formattedIncident.id)].slice(0, 20),
+          total: (oldData.total || oldData.items.length) + 1,
         };
       });
     }

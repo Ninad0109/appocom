@@ -10,6 +10,7 @@ export const Sidebar = () => {
     { name: 'Dashboard', path: '/', icon: BarChart3 },
     { name: 'Incidents', path: '/incidents', icon: AlertTriangle },
     { name: 'Rules', path: '/rules', icon: Shield },
+    { name: 'AI Compliance', path: '/ai-agent', icon: Brain },
   ];
 
   return (

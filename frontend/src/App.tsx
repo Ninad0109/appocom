@@ -7,6 +7,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { IncidentsPage } from './pages/IncidentsPage';
 import { IncidentDetailPage } from './pages/IncidentDetailPage';
 import { RulesPage } from './pages/RulesPage';
+import { AIChatPage } from './pages/AIChatPage';
 import { AIChatPanel } from './components/AIChatPanel';
 import { Brain } from 'lucide-react';
 
@@ -21,6 +22,8 @@ const PageLayout = ({ children }: { children: React.ReactNode }) => {
     title = 'Incidents';
   } else if (location.pathname.startsWith('/rules')) {
     title = 'Rules Config';
+  } else if (location.pathname.startsWith('/ai-agent')) {
+    title = 'AI Compliance Advisor';
   }
 
   return (
@@ -32,13 +35,16 @@ const PageLayout = ({ children }: { children: React.ReactNode }) => {
           {children}
         </main>
 
-        {/* Floating AI Button */}
-        <button
-          onClick={() => setIsAiOpen(true)}
-          className={`absolute bottom-6 right-6 p-4 bg-purple-600 hover:bg-purple-500 text-white rounded-full shadow-lg shadow-purple-900/50 transition-all z-40 ${isAiOpen ? 'scale-0' : 'scale-100'}`}
-        >
-          <Brain className="w-6 h-6" />
-        </button>
+        {/* Floating AI Button (only when not on full AI page) */}
+        {!location.pathname.startsWith('/ai-agent') && (
+          <button
+            onClick={() => setIsAiOpen(true)}
+            className={`absolute bottom-6 right-6 p-4 bg-purple-600 hover:bg-purple-500 text-white rounded-full shadow-lg shadow-purple-900/50 transition-all z-40 ${isAiOpen ? 'scale-0' : 'scale-100'}`}
+            title="Quick AI Assist"
+          >
+            <Brain className="w-6 h-6" />
+          </button>
+        )}
 
         {/* AI Chat Drawer */}
         <AIChatPanel isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
@@ -57,6 +63,7 @@ function App() {
             <Route path="/incidents" element={<IncidentsPage />} />
             <Route path="/incidents/:id" element={<IncidentDetailPage />} />
             <Route path="/rules" element={<RulesPage />} />
+            <Route path="/ai-agent" element={<AIChatPage />} />
           </Routes>
         </PageLayout>
       </Router>

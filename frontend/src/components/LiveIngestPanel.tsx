@@ -32,17 +32,26 @@ export const LiveIngestPanel = () => {
         payload: { message: logLine, log_message: logLine },
         purpose_id: purposeId,
       });
+      if (result) {
+        setResults(prev => [{
+          status: result.status || 'queued',
+          event_id: result.event_id || `evt-${Date.now()}`,
+          input: logLine,
+          timestamp: new Date().toLocaleTimeString(),
+        }, ...prev].slice(0, 10));
+      }
+      setLogLine('');
+    } catch (err: any) {
+      console.error('Ingest error:', err);
       setResults(prev => [{
-        status: result.status,
-        event_id: result.event_id,
+        status: 'error',
+        event_id: 'N/A',
         input: logLine,
         timestamp: new Date().toLocaleTimeString(),
       }, ...prev].slice(0, 10));
-      setLogLine('');
-    } catch (err) {
-      console.error(err);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const presets = [

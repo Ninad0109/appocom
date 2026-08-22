@@ -51,6 +51,19 @@ export const ingestEvent = async (event: {
   return response.data;
 };
 
+export const ingestViaPi = async (event: {
+  source_id: string;
+  event_type: string;
+  payload: Record<string, any>;
+  purpose_id?: string;
+}) => {
+  // Post directly to Pi Edge Gateway at port 8080 (or localhost:8080)
+  const piHost = window.location.hostname;
+  const targetUrl = `http://${piHost === 'localhost' ? '10.119.232.181' : piHost}:8080/collect`;
+  const response = await axios.post(targetUrl, event, { timeout: 5000 });
+  return response.data;
+};
+
 export const explainViolation = async (type: string) => {
   const response = await api.get(`/ai/explain/${type}`);
   return response.data;

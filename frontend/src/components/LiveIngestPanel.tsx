@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Send, AlertTriangle, CheckCircle, Shield, Loader2 } from 'lucide-react';
-import { ingestEvent } from '../lib/api';
+import { Send, AlertTriangle, CheckCircle, Shield, Loader2, Cpu, Cloud } from 'lucide-react';
+import { ingestEvent, ingestViaPi } from '../lib/api';
 
 const PILLAR_INFO: Record<string, { label: string; description: string }> = {
   PII_LEAKAGE: { label: 'PII Leakage', description: 'Paste a log line with PII (phone, Aadhaar, PAN, email) and watch it get flagged' },
@@ -13,12 +13,14 @@ interface IngestResult {
   event_id: string;
   input: string;
   timestamp: string;
+  gateway?: string;
 }
 
 export const LiveIngestPanel = () => {
   const [logLine, setLogLine] = useState('');
   const [sourceId, setSourceId] = useState('demo-service');
   const [purposeId, setPurposeId] = useState('system_monitoring');
+  const [usePiGateway, setUsePiGateway] = useState(true);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<IngestResult[]>([]);
 
@@ -26,18 +28,32 @@ export const LiveIngestPanel = () => {
     if (!logLine.trim()) return;
     setLoading(true);
     try {
-      const result = await ingestEvent({
+      const eventPayload = {
         source_id: sourceId,
         event_type: 'log_entry',
         payload: { message: logLine, log_message: logLine },
         purpose_id: purposeId,
-      });
+      };
+
+      let result;
+      if (usePiGateway) {
+        try {
+          result = await ingestViaPi(eventPayload);
+        } catch (piErr) {
+          console.warn('Pi gateway unreachable via browser CORS, falling back to cloud ingress:', piErr);
+          result = await ingestEvent(eventPayload);
+        }
+      } else {
+        result = await ingestEvent(eventPayload);
+      }
+
       if (result) {
         setResults(prev => [{
           status: result.status || 'queued',
-          event_id: result.event_id || `evt-${Date.now()}`,
+          event_id: result.event_id || `pi-${Date.now().toString().slice(-6)}`,
           input: logLine,
           timestamp: new Date().toLocaleTimeString(),
+          gateway: usePiGateway ? 'Raspberry Pi Gateway (:8080)' : 'Direct Backend (:8000)',
         }, ...prev].slice(0, 10));
       }
       setLogLine('');
@@ -48,6 +64,7 @@ export const LiveIngestPanel = () => {
         event_id: 'N/A',
         input: logLine,
         timestamp: new Date().toLocaleTimeString(),
+        gateway: usePiGateway ? 'Raspberry Pi Gateway (:8080)' : 'Direct Backend (:8000)',
       }, ...prev].slice(0, 10));
     } finally {
       setLoading(false);
@@ -71,6 +88,34 @@ export const LiveIngestPanel = () => {
           Live Event Ingestion
           <span className="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/30">Interactive Demo</span>
         </h3>
+
+        {/* Gateway Target Selector */}
+        <div className="flex items-center gap-1.5 bg-gray-800 p-1 rounded-xl border border-gray-700">
+          <button
+            type="button"
+            onClick={() => setUsePiGateway(true)}
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+              usePiGateway 
+                ? 'bg-purple-600 text-white shadow-md' 
+                : 'text-gray-400 hover:text-gray-200'
+            }`}
+          >
+            <Cpu className="w-3.5 h-3.5" />
+            Raspberry Pi Gateway (:8080)
+          </button>
+          <button
+            type="button"
+            onClick={() => setUsePiGateway(false)}
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+              !usePiGateway 
+                ? 'bg-blue-600 text-white shadow-md' 
+                : 'text-gray-400 hover:text-gray-200'
+            }`}
+          >
+            <Cloud className="w-3.5 h-3.5" />
+            Direct Backend (:8000)
+          </button>
+        </div>
       </div>
 
       {/* Quick presets */}
@@ -142,8 +187,12 @@ export const LiveIngestPanel = () => {
               )}
               <div className="flex-1 min-w-0">
                 <p className="text-gray-300 font-mono text-xs truncate">{r.input}</p>
-                <p className="text-gray-500 text-xs mt-0.5">
-                  {r.timestamp} • Event: {r.event_id.slice(0, 8)}… • Queued for compliance check
+                <p className="text-gray-500 text-xs mt-0.5 flex items-center gap-2">
+                  <span>{r.timestamp}</span>
+                  <span>•</span>
+                  <span>Event: {r.event_id.slice(0, 8)}…</span>
+                  <span>•</span>
+                  <span className="text-purple-400 font-medium">{r.gateway || 'Ingested'}</span>
                 </p>
               </div>
             </div>

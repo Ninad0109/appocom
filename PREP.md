@@ -1,4 +1,4 @@
-# 🛡️ DPDP Privacy Sentinel — Comprehensive Hackathon Defense & Technical Preparation Guide
+# 🛡️ Appocom — Comprehensive Hackathon Defense & Technical Preparation Guide
 
 > **Project Title:** Real-Time DPDPA Compliance Monitoring Agent (Problem #11)  
 > **Domain:** Data Engineering, Security & Policy Automation, Real-Time Streaming Systems, Edge Computing  
@@ -36,7 +36,7 @@ Under India’s **Digital Personal Data Protection Act (DPDP, 2023)**, entities 
 3. Data is permanently retained in databases without automated expiry or failed deletion synchronization (*erasure drift*).
 4. Manual audits cannot catch runtime leaks occurring at millions of events per second.
 
-### The Solution: DPDP Privacy Sentinel
+### The Solution: Appocom
 An autonomous, low-latency, distributed compliance monitoring sentinel that:
 - **Ingests** telemetry at the edge (Raspberry Pi Gateway) and cloud ingress (FastAPI).
 - **Redacts & Signs** data at the perimeter using **HMAC-SHA256**.

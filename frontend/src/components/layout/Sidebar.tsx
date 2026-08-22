@@ -22,7 +22,7 @@ export const Sidebar = () => {
             <Shield className="w-6 h-6 text-blue-400" />
           </div>
           <div>
-            <h1 className="text-lg font-bold">Privacy Sentinel</h1>
+            <h1 className="text-lg font-bold">Appocom</h1>
             <p className="text-xs text-gray-500">DPDPA Monitor</p>
           </div>
         </div>

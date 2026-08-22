@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel — Raspberry Pi Edge Privacy Gateway
+# Appocom — Raspberry Pi Edge Privacy Gateway
 
 > **Status:** Implementation Phase
 > **Target Hardware:** Raspberry Pi 4B (4GB+ RAM recommended)

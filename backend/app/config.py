@@ -1,4 +1,4 @@
-"""DPDP Privacy Sentinel - Configuration"""
+"""Appocom - Configuration"""
 
 from pydantic_settings import BaseSettings
 

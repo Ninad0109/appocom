@@ -1,4 +1,4 @@
-"""DPDP Privacy Sentinel - FastAPI Application"""
+"""Appocom - FastAPI Application"""
 
 import asyncio
 from contextlib import asynccontextmanager
@@ -63,7 +63,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="DPDP Privacy Sentinel",
+    title="Appocom",
     description="Real-time DPDP compliance monitoring for APIs, logs, and data stores",
     version="0.1.0",
     lifespan=lifespan,

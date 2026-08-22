@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel — Performance Benchmarks
+# Appocom — Performance Benchmarks
 
 > **Date:** 2026-08-21
 > **Environment:** Linux x86_64, Python 3.12.3, 8-core CPU

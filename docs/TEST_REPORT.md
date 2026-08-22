@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel — Test Report
+# Appocom — Test Report
 
 > **Date:** 2026-08-21
 > **Framework:** pytest 9.1.1, Python 3.12.3

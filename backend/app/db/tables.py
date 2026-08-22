@@ -1,4 +1,4 @@
-"""DPDP Privacy Sentinel - SQLAlchemy Table Definitions"""
+"""Appocom - SQLAlchemy Table Definitions"""
 
 import uuid
 from datetime import datetime, timezone

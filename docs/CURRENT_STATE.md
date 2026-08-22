@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel — Current State Audit
+# Appocom — Current State Audit
 
 > **Audit Date:** 2026-08-22
 > **Auditor:** Automated repository inspection & live system verification

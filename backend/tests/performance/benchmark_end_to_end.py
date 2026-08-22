@@ -1,5 +1,5 @@
 """
-Full End-to-End Pipeline Performance Benchmark for DPDP Privacy Sentinel.
+Full End-to-End Pipeline Performance Benchmark for Appocom.
 
 ===============================================================================
 END-TO-END BENCHMARK METHODOLOGY & ARCHITECTURE SPECIFICATION
@@ -7,7 +7,7 @@ END-TO-END BENCHMARK METHODOLOGY & ARCHITECTURE SPECIFICATION
 
 1. Architecture Overview:
    ----------------------
-   The DPDP Privacy Sentinel is an asynchronous compliance monitoring pipeline:
+   The Appocom is an asynchronous compliance monitoring pipeline:
    
      [ Client / Agent ]
              |

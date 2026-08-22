@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel Edge Gateway
+# Appocom Edge Gateway
 
 Lightweight Raspberry Pi agent for telemetry ingestion and PII redaction.
 

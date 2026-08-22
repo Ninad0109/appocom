@@ -1,5 +1,5 @@
 """
-PII Detector module for DPDP Privacy Sentinel platform.
+PII Detector module for Appocom platform.
 
 Provides custom recognizers for Indian PII detection using Microsoft Presidio.
 """

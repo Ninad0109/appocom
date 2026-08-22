@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel — Architecture
+# Appocom — Architecture
 
 > **Version:** Phase 1 (Core) + Phase 2 (Edge Gateway) + Phase 3 (RAG AI Agent & Field Cryptography)
 > **Last Updated:** 2026-08-22
@@ -7,7 +7,7 @@
 
 ## 1. System Overview
 
-DPDP Privacy Sentinel is an autonomous, real-time compliance monitoring system for India's Digital Personal Data Protection Act (DPDP, 2023). It inspects application telemetry at the edge, processes it through a deterministic compliance pipeline, provides AI-driven RAG analysis, encrypts stored fields with AES-256-GCM, verifies signatures via HMAC-SHA256, and surfaces violations on a live sentinel dashboard.
+Appocom is an autonomous, real-time compliance monitoring system for India's Digital Personal Data Protection Act (DPDP, 2023). It inspects application telemetry at the edge, processes it through a deterministic compliance pipeline, provides AI-driven RAG analysis, encrypts stored fields with AES-256-GCM, verifies signatures via HMAC-SHA256, and surfaces violations on a live sentinel dashboard.
 
 ```
 Application / Edge Sensors / Judges Live Ingestion

@@ -77,7 +77,7 @@ async def websocket_live(websocket: WebSocket):
             orjson.dumps(
                 {
                     "type": "connected",
-                    "message": "Connected to DPDP Privacy Sentinel live feed",
+                    "message": "Connected to Appocom live feed",
                 }
             ).decode()
         )

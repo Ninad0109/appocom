@@ -67,7 +67,7 @@ def run_scenario(name, module, count, url, interval):
     return {"sent": sent_count, "success": success_count, "fail": fail_count}
 
 def main():
-    parser = argparse.ArgumentParser(description="DPDP Privacy Sentinel Simulator")
+    parser = argparse.ArgumentParser(description="Appocom Simulator")
     parser.add_argument("-s", "--scenario", type=str, choices=["otp", "payment", "deletion", "all"], default="all", help="Scenario to run")
     parser.add_argument("-c", "--count", type=int, default=10, help="Number of events per scenario")
     parser.add_argument("-i", "--interval", type=float, default=1.0, help="Seconds between events")

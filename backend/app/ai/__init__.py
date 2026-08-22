@@ -1,1 +1,1 @@
-"""AI package for DPDP Privacy Sentinel."""
+"""AI package for Appocom."""

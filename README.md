@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel
+# Appocom
 
 > Real-time DPDP compliance monitoring for APIs, application logs, and data stores.
 

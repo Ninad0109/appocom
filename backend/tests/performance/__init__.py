@@ -1,1 +1,1 @@
-"""Performance benchmarks for DPDP Privacy Sentinel."""
+"""Performance benchmarks for Appocom."""

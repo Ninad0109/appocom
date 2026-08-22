@@ -93,7 +93,7 @@ export const DashboardPage = () => {
             <Shield className="w-8 h-8 text-blue-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">DPDPA Privacy Sentinel</h1>
+            <h1 className="text-2xl font-bold text-white">Appocom</h1>
             <p className="text-gray-400 text-sm mt-1">Real-Time Compliance Monitoring • Digital Personal Data Protection Act, 2023</p>
           </div>
         </div>

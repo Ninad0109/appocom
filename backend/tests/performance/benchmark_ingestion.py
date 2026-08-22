@@ -1,5 +1,5 @@
 """
-FastAPI Ingestion Endpoint Throughput Benchmark for DPDP Privacy Sentinel.
+FastAPI Ingestion Endpoint Throughput Benchmark for Appocom.
 
 Benchmarks the throughput and latency of the /api/v1/events/ingest endpoint
 using httpx.AsyncClient with ASGITransport(app=app) and an in-memory mock Redis.

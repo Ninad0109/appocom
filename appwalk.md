@@ -1,4 +1,4 @@
-# DPDPA Privacy Sentinel — App Walkthrough & Demo Guide
+# Appocom — App Walkthrough & Demo Guide
 
 > **Purpose**: Step-by-step guide for the hackathon demo. Explains how the app works, what each screen does, and how to demonstrate DPDP compliance monitoring to judges.
 
@@ -6,7 +6,7 @@
 
 ## 🎯 What This App Does
 
-**Privacy Sentinel** is a real-time DPDPA (Digital Personal Data Protection Act, 2023) compliance monitoring system. It ingests telemetry logs from any application (we use a **MERN Ecommerce** app as the demo source), detects PII leakage, purpose violations, and retention issues — then provides AI-powered remediation advice.
+**Appocom** is a real-time DPDPA (Digital Personal Data Protection Act, 2023) compliance monitoring system. It ingests telemetry logs from any application (we use a **MERN Ecommerce** app as the demo source), detects PII leakage, purpose violations, and retention issues — then provides AI-powered remediation advice.
 
 ### The Core Flow
 
@@ -212,7 +212,7 @@ Open browser: http://localhost:5173/ — Dashboard should load.
 #### Opening (30 seconds)
 
 **Say this:**
-> "We built **Privacy Sentinel** — a real-time DPDP Act compliance monitoring system. It sits between your application and your cloud. Every log, every telemetry event passes through our edge gateway running on a Raspberry Pi, where PII is detected, masked, and signed before it touches the internet."
+> "We built **Appocom** — a real-time DPDP Act compliance monitoring system. It sits between your application and your cloud. Every log, every telemetry event passes through our edge gateway running on a Raspberry Pi, where PII is detected, masked, and signed before it touches the internet."
 
 **Show:** Point to the architecture diagram:
 ```
@@ -298,7 +298,7 @@ App Logs → [Pi Edge Gateway] → mask PII → sign HMAC → [Cloud Backend] �
 
 #### Closing (15 seconds)
 
-> "To summarize: Privacy Sentinel gives you real-time compliance monitoring, edge-based PII masking on a Raspberry Pi, deterministic violation detection, and AI-powered remediation — all built for the Digital Personal Data Protection Act 2023."
+> "To summarize: Appocom gives you real-time compliance monitoring, edge-based PII masking on a Raspberry Pi, deterministic violation detection, and AI-powered remediation — all built for the Digital Personal Data Protection Act 2023."
 
 ---
 
@@ -390,7 +390,7 @@ Based on analysis of [AnantDuhan/MERN-Ecommerce](https://github.com/AnantDuhan/M
 | 4 | No data retention policy or automatic deletion | Sec 8(7) | Medium |
 | 5 | Stack traces expose user emails and Aadhaar in error logs | Sec 8(5) | Critical |
 
-### 🛡️ How Privacy Sentinel Fixes Each
+### 🛡️ How Appocom Fixes Each
 | Violation | Our Solution |
 |---|---|
 | PII in logs | Edge gateway masks PII (Aadhaar, PAN, Phone, Email) before cloud storage |

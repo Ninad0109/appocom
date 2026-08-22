@@ -1,4 +1,4 @@
-"""DPDP Privacy Sentinel - Database setup"""
+"""Appocom - Database setup"""
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 

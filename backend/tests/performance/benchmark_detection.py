@@ -1,5 +1,5 @@
 """
-PII Detection Speed Benchmark for DPDP Privacy Sentinel.
+PII Detection Speed Benchmark for Appocom.
 
 Measures the latency, throughput, and percentile distribution (mean, median, p95, p99)
 of Microsoft Presidio analyzer with custom Indian PII recognizers across varying workloads

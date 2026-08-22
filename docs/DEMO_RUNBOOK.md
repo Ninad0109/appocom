@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel — Demo Runbook
+# Appocom — Demo Runbook
 
 > **Duration:** 3–5 minutes
 > **Last Updated:** 2026-08-21
@@ -258,7 +258,7 @@ Show dashboard with all incidents:
 - **Retention violation** — Section 8
 - **Erasure failure** — Section 12
 
-**Narration:** *"DPDP Privacy Sentinel provides real-time, deterministic compliance monitoring across four pillars of the DPDP Act. The edge gateway ensures privacy at the source, and the compliance engine provides actionable remediation — not just alerts."*
+**Narration:** *"Appocom provides real-time, deterministic compliance monitoring across four pillars of the DPDP Act. The edge gateway ensures privacy at the source, and the compliance engine provides actionable remediation — not just alerts."*
 
 ---
 

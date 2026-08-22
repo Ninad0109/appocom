@@ -1,5 +1,5 @@
 """
-End-to-End (E2E) Test Scenarios for DPDP Privacy Sentinel.
+End-to-End (E2E) Test Scenarios for Appocom.
 
 These scenarios validate the entire data processing pipeline:
 1. Ingestion of privacy events via HTTP API (POST /api/v1/events/ingest)

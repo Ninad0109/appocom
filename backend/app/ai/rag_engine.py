@@ -40,7 +40,7 @@ class RAGEngine:
         if not self.client:
             raise ValueError("OpenAI client not initialized (API key missing)")
             
-        system_prompt = """You are an expert DPDP (Digital Personal Data Protection) compliance AI for the Privacy Sentinel platform.
+        system_prompt = """You are an expert DPDP (Digital Personal Data Protection) compliance AI for the Appocom platform.
 Your job is to explain why an incident is a violation of the DPDP Act and provide remediation steps.
 Use the provided DPDP Act references (context) to support your explanation.
 Return the result strictly as a JSON object with the following structure:

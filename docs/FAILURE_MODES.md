@@ -1,4 +1,4 @@
-# DPDP Privacy Sentinel — Failure Mode Documentation
+# Appocom — Failure Mode Documentation
 
 > **Last Updated:** 2026-08-21
 

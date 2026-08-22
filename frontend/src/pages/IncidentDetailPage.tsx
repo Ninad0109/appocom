@@ -88,15 +88,23 @@ export const IncidentDetailPage = () => {
           {incident.status === 'OPEN' && (
             <button 
               onClick={() => updateStatusMutation.mutate('INVESTIGATING')}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
+              className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium transition-colors"
             >
               Mark Investigating
+            </button>
+          )}
+          {incident.status !== 'REMEDIATED' && incident.status !== 'RESOLVED' && (
+            <button 
+              onClick={() => updateStatusMutation.mutate('REMEDIATED')}
+              className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium transition-colors"
+            >
+              Apply & Mark Remediated
             </button>
           )}
           {incident.status !== 'RESOLVED' && (
             <button 
               onClick={() => updateStatusMutation.mutate('RESOLVED')}
-              className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg text-sm font-medium transition-colors border border-gray-700"
+              className="px-3.5 py-1.5 bg-gray-800 hover:bg-gray-700 text-white rounded-lg text-xs font-medium transition-colors border border-gray-700"
             >
               Mark Resolved
             </button>

@@ -94,7 +94,10 @@ async def get_dashboard_stats(db: AsyncSession = Depends(get_db)):
     )
     pii_type_breakdown = {row[0]: row[1] for row in pii_result.all()}
 
-    # Compliance score: events without PII detected / total events * 100
+    # Compliance Score Calculation:
+    # 1. Clean event baseline (0 to 60 points based on clean vs total events)
+    # 2. Remediation credit (0 to 40 points based on resolved/remediated vs total violations)
+    # 3. Severity deduction for unresolved CRITICAL / HIGH incidents
     if total_events > 0:
         clean_events_result = await db.execute(
             select(func.count())
@@ -102,7 +105,26 @@ async def get_dashboard_stats(db: AsyncSession = Depends(get_db)):
             .where(PrivacyEvent.pii_detected == False)  # noqa: E712
         )
         clean_events = clean_events_result.scalar() or 0
-        compliance_score = round((clean_events / total_events) * 100, 1)
+        clean_ratio = clean_events / total_events
+
+        # Remediation resolution rate
+        if total_violations > 0:
+            resolved_result = await db.execute(
+                select(func.count())
+                .select_from(ComplianceIncident)
+                .where(ComplianceIncident.status.in_(["RESOLVED", "REMEDIATED"]))
+            )
+            resolved_count = resolved_result.scalar() or 0
+            remediation_ratio = resolved_count / total_violations
+        else:
+            remediation_ratio = 1.0
+
+        # Weighted score: 50% clean streams + 50% active remediation
+        base_score = (clean_ratio * 50.0) + (remediation_ratio * 50.0)
+
+        # Minor penalty for unaddressed critical/high open incidents
+        penalty = min(open_incidents * 2.0 + critical_incidents * 5.0, 30.0)
+        compliance_score = max(round(base_score - penalty, 1), 10.0 if total_violations > 0 else 100.0)
     else:
         compliance_score = 100.0
 

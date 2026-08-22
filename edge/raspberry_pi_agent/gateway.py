@@ -23,6 +23,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger("edge-gateway")
 
+# Suppress noisy /health access logs from cluttering Pi terminal
+class _HealthFilter(logging.Filter):
+    def filter(self, record):
+        msg = record.getMessage()
+        return '"GET /health' not in msg
+
+logging.getLogger("uvicorn.access").addFilter(_HealthFilter())
+
 # Persistent HTTP client — avoids connection leaks that caused gateway to stop
 _http_client: httpx.AsyncClient | None = None
 
@@ -214,6 +222,21 @@ async def demo_redact(request: Request):
     else:
         masked_text = raw_text
     
+    # Rich terminal logging (same style as /collect for demo visibility)
+    border = "═" * 70
+    logger.info(f"\n{border}")
+    logger.info(f"🔍 MASKING DEMO | Input length: {len(raw_text)} chars")
+    logger.info(f"   RAW INPUT:      {raw_text[:200]}")
+    
+    if findings:
+        logger.info(f"🛡️  REDACTION APPLIED: {len(findings)} PII element(s) intercepted & masked at perimeter:")
+        for idx, item in enumerate(findings, 1):
+            logger.info(f"   [{idx}] {item['entity']:<16} : {item['raw']}  ──►  {item['masked']}")
+        logger.info(f"🔒 MASKED OUTPUT:   {masked_text[:200]}")
+    else:
+        logger.info(f"✅ CLEAN TELEMETRY: No sensitive PII detected.")
+    logger.info(f"{border}\n")
+    
     return {
         "raw": raw_text,
         "masked": masked_text,
@@ -240,3 +263,4 @@ def status():
 
 if __name__ == "__main__":
     uvicorn.run("gateway:app", host="0.0.0.0", port=settings.GATEWAY_PORT, reload=True)
+
